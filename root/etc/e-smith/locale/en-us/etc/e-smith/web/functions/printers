@@ -1,0 +1,177 @@
+<lexicon lang="en-us">
+    <entry>
+      <base>FORM_TITLE</base>
+      <trans>Add or remove printers</trans>
+    </entry>
+    <entry>
+      <base>INITIAL_DESC</base>
+      <trans>
+        <![CDATA[
+        <P><A class="button-like" HREF="printers?page=0&Next=Add">Add printer</A></P>
+        ]]>
+      </trans>
+    </entry>
+    <entry>
+      <base>NO_PRINTERS</base>
+      <trans>There are no printers in the system.</trans>
+    </entry>
+    <entry>
+      <base>CURRENT_LIST</base>
+      <trans>Current List of printers</trans>
+    </entry>
+    <entry>
+      <base>REMOTE_ADDRESS</base>
+      <trans>Remote address</trans>
+    </entry>
+    <entry>
+      <base>REMOTE_NAME</base>
+      <trans>Remote name</trans>
+    </entry>
+    <entry>
+      <base>CREATE_NEW_PRINTER</base>
+      <trans>Create a new printer</trans>
+    </entry>
+    <entry>
+      <base>CREATE_NEW_DESC</base>
+      <trans>
+        Please choose a unique name for the printer and enter a brief
+        description. The printer name should contain only lower-case
+        letters and numbers, and should start with a lower-case
+        letter. For example "hplaser", "epsonlp", and
+        "canonbj" are valid choices, but "HP Laser Jet", 
+        "Canon BubbleJet", and
+        "HP JetDirect Printer" are not.
+        Avoid names and descriptions that contain these terms, 
+        "offline", "disabled", "down", "off", "waiting", "jam",
+        "paper", "error" and "responding". 
+      </trans>
+    </entry>
+    <entry>
+      <base>PRINTER_NAME</base>
+      <trans>Printer name</trans>
+    </entry>
+    <entry>
+      <base>LOCAL_PRINTER_0</base>
+      <trans>Local printer port 0 (LPT1)</trans>
+    </entry>
+    <entry>
+      <base>LOCAL_PRINTER_1</base>
+      <trans>Local printer port 1 (LPT2)</trans>
+    </entry>
+    <entry>
+      <base>LOCAL_PRINTER_2</base>
+      <trans>Local printer port 2 (LPT3)</trans>
+    </entry>
+    <entry>
+      <base>NET_PRINTER</base>
+      <trans>Network printer ...</trans>
+    </entry>
+    <entry>
+      <base>FIRST_USB_PRINTER</base>
+      <trans>First USB attached printer</trans>
+    </entry>
+    <entry>
+      <base>SECOND_USB_PRINTER</base>
+      <trans>Second USB attached printer</trans>
+    </entry>
+    <entry>
+      <base>ERR_UNEXPECTED_NAME</base>
+      <trans>
+        <![CDATA[
+        <P>Error: unexpected characters in printer name.</P>
+        <P>The printer name should contain only lower-case 
+        letters and numbers, and should start with a lower-case 
+        letter. For example "hplaser", "epsonlp", and 
+        "canonbj" are valid names.</P>
+        ]]>
+      </trans>
+    </entry>
+    <entry>
+      <base>ERR_UNEXPECTED_DESC</base>
+      <trans>
+        Error: unexpected or missing characters in description. 
+        Did not create new printer.
+      </trans>
+    </entry>
+    <entry>
+      <base>ERR_EXISTS</base>
+      <trans>Error: An account with the same name exists with type: </trans>
+    </entry>
+    <entry>
+      <base>ERR_INVALID_ADDRESS</base>
+      <trans>Error: invalid network address. Did not create new printer.</trans>
+    </entry>
+    <entry>
+      <base>ERR_INVALID_REMOTE_NAME</base>
+      <trans>Error: invalid network printer name. Did not create new printer.</trans>
+    </entry>
+    <entry>
+      <base>ERR_CREATING</base>
+      <trans>Error occurred while creating printer.</trans>
+    </entry>
+    <entry>
+      <base>CREATED_SUCCESSFULLY</base>
+      <trans>Successfully created printer: </trans>
+    </entry>
+    <entry>
+      <base>CREATE_NETWORK_PRINTER</base>
+      <trans>Create a new network printer</trans>
+    </entry>
+    <entry>
+      <base>ERR_OPENING_DB</base>
+      <trans>Error occurred while opening accounts database.</trans>
+    </entry>
+    <entry>
+      <base>CREATE_NETWORK_DESC</base>
+      <trans>Please enter the address and name of the network printer</trans>
+    </entry>
+    <entry>
+      <base>HOSTNAME_OR_IP</base>
+      <trans>Hostname or IP address of the network printer</trans>
+    </entry>
+    <entry>
+      <base>REMOTE_NAME_DESC</base>
+      <trans>
+        <![CDATA[
+        Network printer name (enter raw if not sure)
+        ]]>
+      </trans>
+    </entry>
+    <entry>
+      <base>REMOVE_PRINTER</base>
+      <trans>Remove printer</trans>
+    </entry>
+    <entry>
+      <base>ABOUT_TO_REMOVE</base>
+      <trans>You are about to remove the printer: </trans>
+    </entry>
+    <entry>
+      <base>SPOOL_FILE_WARNING</base>
+      <trans>All the spool files for this printer will be deleted.</trans>
+    </entry>
+    <entry>
+      <base>ARE_YOU_SURE</base>
+      <trans>Are you sure you wish to remove this printer?</trans>
+    </entry>
+    <entry>
+      <base>ERR_INTERNAL_FAILURE</base>
+      <trans>Error: internal failure while removing printer: </trans>
+    </entry>
+    <entry>
+      <base>ERR_DELETING</base>
+      <trans>Error occurred while deleting printer.</trans>
+    </entry>
+    <entry>
+      <base>DELETED_SUCCESSFULLY</base>
+      <trans>Successfully deleted printer: </trans>
+    </entry>
+    <entry>
+        <base>MUST_BE_VALID_HOSTNAME_OR_IP</base>
+        <trans>Must be a valid hostname or IP number</trans>
+    </entry>
+    <entry>
+	<base>Printers</base>
+	<trans>Printers</trans>
+    </entry>
+
+</lexicon>

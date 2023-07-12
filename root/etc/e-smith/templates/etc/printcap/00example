@@ -1,0 +1,13 @@
+
+#--------------------------------------------------
+# Example printcap entry:
+# 
+# hplaser|HP Laser 5:\
+#	:server:\
+#	:mx#0:\
+#	:sh:\
+#	:ff_separator=false:\
+#	:sd=/var/spool/lpd/hplaser:\
+#	:lp=/dev/lp0: 
+#--------------------------------------------------
+

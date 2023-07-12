@@ -1,0 +1,65 @@
+#!/usr/bin/perl
+
+#----------------------------------------------------------------------
+# copyright (C) 1999 Ip, Tak Hong
+# copyright (C) 2000-2006 Mitel Networks Corporation
+#		
+# This program is free software; you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation; either version 2 of the License, or
+# (at your option) any later version.
+#		
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.	See the
+# GNU General Public License for more details.
+#		
+# You should have received a copy of the GNU General Public License
+# along with this program; if not, write to the Free Software
+# Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307  USA
+# 
+#----------------------------------------------------------------------
+
+package esmith;
+
+use strict;
+use warnings;
+use Errno;
+use esmith::util;
+
+use esmith::AccountsDB;
+my $adb = esmith::AccountsDB->open_ro();
+
+my $event = $ARGV [0];
+my $printerName = $ARGV [1];
+my @printers;
+
+#------------------------------------------------------------
+# Create the printer
+#------------------------------------------------------------
+
+if ($printerName)
+{
+    my $p = $adb->get($printerName);
+    die "Invalid printer $printerName; create printer failed.\n"
+	unless ($p and $p->prop('type') eq 'printer');
+    @printers = ($p);
+}
+else
+{
+    @printers = $adb->printers;
+}
+
+foreach (@printers)
+{
+    $printerName = $_->key;
+    unless (-d "/var/spool/lpd/$printerName")
+    {
+	mkdir ("/var/spool/lpd/$printerName", 0700)
+	    or die "Could not create spool directory " .
+		"'/var/spool/lpd/$printerName'; $! : create printer failed.\n";
+	esmith::util::chownFile ("lp", "lp", "/var/spool/lpd/$printerName");
+    }
+}
+
+exit (0);

@@ -1,0 +1,7 @@
+# lpd specific service (lpd in init.d)
+{
+$status = $lpd{status} || 'disabled';
+$status = ($status eq "enabled") ? "enable" : "disable";
+$OUT .= "$status                lpd.service\n";
+}
+

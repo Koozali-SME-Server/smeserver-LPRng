@@ -1,0 +1,15 @@
+
+#--------------------------------------------------------------------------
+#
+# Removal (ie lprm) requests
+#
+#--------------------------------------------------------------------------
+
+# Allow same user on originating host to remove a job
+ACCEPT SERVICE=M SAMEHOST SAMEUSER
+
+# Allow root on the server to remove a job
+ACCEPT SERVICE=M SERVER REMOTEUSER=root
+
+# Reject all other requests
+REJECT SERVICE=M
