@@ -1,10 +1,10 @@
 # $Id: e-smith-LPRng.spec,v 1.9 2022/07/17 04:45:24 jpp Exp $
 
-Summary: e-smith server and gateway - LPRng module
-%define name e-smith-LPRng
+Summary: smeserver server and gateway - LPRng module
+%define name smeserver-LPRng
 Name: %{name}
 %define version 2.6.0
-%define release 10
+%define release 11
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -19,11 +19,15 @@ BuildRequires: grep
 BuildArchitectures: noarch
 AutoReqProv: no
 
+Provides: e-smith-LPRng
 %description
-e-smith server and gateway software - LPRng module.
+smeserver server and gateway software - LPRng module.
 Add printing features, using the LPRng package.
 
 %changelog
+* Mon Mar 11 2024 rename-e-smith-pkg.sh by Trevor Batley <trevor@batley.id.au> 2.6.0-11.sme
+- Rename to smeserver-LPRng [SME: 12359]
+
 * Wed Jul 12 2023 cvs2git.sh aka Brian Read <brianr@koozali.org> 2.6.0-10.sme
 - Roll up patches and move to git repo [SME: 12338]
 

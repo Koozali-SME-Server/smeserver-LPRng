@@ -1,6 +1,6 @@
-# Makefile for source rpm: e-smith-LPRng
+# Makefile for source rpm: smeserver-LPRng
 # $Id: Makefile,v 1.1 2016/02/05 22:40:30 stephdl Exp $
-NAME := e-smith-LPRng
+NAME := smeserver-LPRng
 SPECFILE = $(firstword $(wildcard *.spec))
 
 define find-makefile-common
