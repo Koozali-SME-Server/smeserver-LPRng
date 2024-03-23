@@ -3,8 +3,8 @@
 Summary: smeserver server and gateway - LPRng module
 %define name smeserver-LPRng
 Name: %{name}
-%define version 2.6.0
-%define release 11
+%define version 11.0.0
+%define release 1
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -25,6 +25,9 @@ smeserver server and gateway software - LPRng module.
 Add printing features, using the LPRng package.
 
 %changelog
+* Sat Mar 23 2024 Brian Read <brianr@koozali.org>11.0.0-1.sme
+- Update Release and Version to base version and 1st release for SME11 [SME: 12518]
+
 * Mon Mar 11 2024 rename-e-smith-pkg.sh by Trevor Batley <trevor@batley.id.au> 2.6.0-11.sme
 - Rename to smeserver-LPRng [SME: 12359]
 
