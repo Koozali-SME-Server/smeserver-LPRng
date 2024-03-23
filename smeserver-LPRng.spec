@@ -4,17 +4,17 @@ Summary: smeserver server and gateway - LPRng module
 %define name smeserver-LPRng
 Name: %{name}
 %define version 11.0.0
-%define release 1
+%define release 2
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
 Group: Networking/Daemons
 Source: %{name}-%{version}.tar.xz
 BuildRoot: /var/tmp/%{name}-%{version}-%{release}-buildroot
-Requires: e-smith-base, LPRng
-Requires: e-smith-lib >= 1.15.1-19
-Requires: e-smith-formmagick >= 1.4.0-12
-BuildRequires: e-smith-devtools >= 1.13.1-03
+Requires: smeserver-base, LPRng
+Requires: smeserver-lib >= 1.15.1-19
+Requires: smeserver-formmagick >= 1.4.0-12
+BuildRequires: smeserver-devtools >= 1.13.1-03
 BuildRequires: grep
 BuildArchitectures: noarch
 AutoReqProv: no
@@ -25,6 +25,9 @@ smeserver server and gateway software - LPRng module.
 Add printing features, using the LPRng package.
 
 %changelog
+* Sat Mar 23 2024 Brian Read <brianr@koozali.org>11.0.0-2.sme
+- Change Requires: e-smith- to Requires:smeserver-
+
 * Sat Mar 23 2024 Brian Read <brianr@koozali.org>11.0.0-1.sme
 - Update Release and Version to base version and 1st release for SME11 [SME: 12518]
 
