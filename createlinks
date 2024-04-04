@@ -58,10 +58,10 @@ templates2events("/etc/printcap", $event);
 event_link("printer-create", $event, "15");
 
 #--------------------------------------------------
-# actions for e-smith-LPRng-update event
+# actions for smeserver-LPRng-update event
 #--------------------------------------------------
 
-my $event = "e-smith-LPRng-update"; 
+my $event = "smeserver-LPRng-update"; 
 
 templates2events("/etc/lpd/lpd.perms", $event);
 templates2events("/etc/printcap", $event);
