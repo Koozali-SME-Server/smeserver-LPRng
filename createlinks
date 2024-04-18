@@ -69,9 +69,3 @@ safe_symlink("try-restart", "root/etc/e-smith/events/$event/services2adjust/lpd"
 templates2events("/etc/systemd/system-preset/49-koozali.preset", $event);
 event_link("systemd-default", $event, "06");
 
-#--------------------------------------------------
-# remove for systemd
-## Make service statup symlinks
-#safe_symlink("../daemontools", "root/etc/rc.d/init.d/supervise/lpd");
-#safe_symlink("/etc/rc.d/init.d/e-smith-service", "root/etc/rc.d/rc7.d/S60lpd");
-safe_symlink("/var/service/lpd", "root/service/lpd");

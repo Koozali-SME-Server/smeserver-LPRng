@@ -4,7 +4,7 @@ Summary: smeserver server and gateway - LPRng module
 %define name smeserver-LPRng
 Name: %{name}
 %define version 11.0.0
-%define release 4
+%define release 5
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -25,6 +25,9 @@ smeserver server and gateway software - LPRng module.
 Add printing features, using the LPRng package.
 
 %changelog
+* Thu Apr 18 2024 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-5.sme
+- move service to full systemd unit [SME: 12635]
+
 * Thu Apr 04 2024 Brian Read <brianr@koozali.org> 11.0.0-4.sme
 - Update createlinks to create smeserver-package-update event[SME: 12579]
 
@@ -598,7 +601,6 @@ rm -rf $RPM_BUILD_ROOT
 (cd root ; find . -depth -print | cpio -dump $RPM_BUILD_ROOT)
 rm -f %{name}-%{version}-%{release}-filelist
 /sbin/e-smith/genfilelist $RPM_BUILD_ROOT \
-    --file /var/service/lpd/run 'attr(0755,root,root)' \
     > %{name}-%{version}-%{release}-filelist
 echo "%doc COPYING" >> %{name}-%{version}-%{release}-filelist
 
@@ -607,6 +609,14 @@ rm -f /etc/lpd.perms
 
 %clean 
 rm -rf $RPM_BUILD_ROOT
+
+%pre
+# ease the transition between runit and systemd
+if [ $1 -gt 1 ] ; then
+  if [ -e /var/service/lpd ] ; then
+       /usr/bin/sv d lpd
+  fi
+fi
 
 %files -f %{name}-%{version}-%{release}-filelist
 %defattr(-,root,root)

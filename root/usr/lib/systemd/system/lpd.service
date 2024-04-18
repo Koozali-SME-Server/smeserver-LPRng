@@ -1,15 +1,16 @@
 [Unit]
 Description=lpd,  LPRng print spool
 After=network.target
-Requires=runit.service
 
 [Service]
-Type=oneshot
+Type=simple
+User=root
+Group=root
+Restart=always
+RestartSec=2
+TimeoutSec=0
 ExecStartPre=/sbin/e-smith/service-status lpd
-ExecStart=/usr/bin/sv u /service/lpd
-ExecStop=/usr/bin/sv stop /service/lpd
-ExecReload=/usr/bin/sv t /service/lpd
-RemainAfterExit=yes
+ExecStart=/usr/sbin/lpd -F
 
 [Install]
 WantedBy=sme-server.target
