@@ -3,13 +3,6 @@
 use esmith::Build::CreateLinks  qw(:all);
 
 #--------------------------------------------------
-# functions for manager panel
-#--------------------------------------------------
-my $panel = "manager";
-
-panel_link("printers", $panel);
-
-#--------------------------------------------------
 # actions for printer-create event
 #--------------------------------------------------
 

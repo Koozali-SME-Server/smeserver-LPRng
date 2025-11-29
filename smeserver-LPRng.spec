@@ -4,7 +4,7 @@ Summary: smeserver server and gateway - LPRng module
 %define name smeserver-LPRng
 Name: %{name}
 %define version 11.0.0
-%define release 5
+%define release 6
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -25,6 +25,9 @@ smeserver server and gateway software - LPRng module.
 Add printing features, using the LPRng package.
 
 %changelog
+* Fri Nov 28 2025 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-6.sme
+- remove old server-manager panel [SME: 13364]
+
 * Thu Apr 18 2024 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-5.sme
 - move service to full systemd unit [SME: 12635]
 
