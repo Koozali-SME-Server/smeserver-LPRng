@@ -4,7 +4,7 @@ Summary: smeserver server and gateway - LPRng module
 %define name smeserver-LPRng
 Name: %{name}
 %define version 11.0.0
-%define release 6
+%define release 7
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -25,6 +25,9 @@ smeserver server and gateway software - LPRng module.
 Add printing features, using the LPRng package.
 
 %changelog
+* Sat Nov 29 2025 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-7.sme
+- fix issues with moving to full systemd unit [SME: 12635]
+
 * Fri Nov 28 2025 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-6.sme
 - remove old server-manager panel [SME: 13364]
 
@@ -609,6 +612,10 @@ echo "%doc COPYING" >> %{name}-%{version}-%{release}-filelist
 
 %post
 rm -f /etc/lpd.perms
+if [ -e /var/service/lpd ]; then
+  rm -rf /var/service/lpd
+  exit 0
+fi
 
 %clean 
 rm -rf $RPM_BUILD_ROOT
@@ -616,8 +623,9 @@ rm -rf $RPM_BUILD_ROOT
 %pre
 # ease the transition between runit and systemd
 if [ $1 -gt 1 ] ; then
-  if [ -e /var/service/lpd ] ; then
+  if [ -e /service/lpd ] ; then
        /usr/bin/sv d lpd
+       exit 0 
   fi
 fi
 
